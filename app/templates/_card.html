@@ -1,0 +1,3 @@
+<div class="col-md-6 col-lg-3"><a class="card-x h-100" href="{{ url_for('recipes.detail', rid=r.id) }}">
+<h3 class="h5">{{ r.title }}</h3><p class="small text-secondary">{{ r.description|truncate(90) }}</p>
+<div class="meta"><span>{{ r.total_time }} min</span><span>{{ r.difficulty }}</span></div></a></div>

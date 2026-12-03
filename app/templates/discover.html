@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1 class="h2">Discover</h1>
+{% for name, items in sections.items() %}<h2 class="h4 mt-4">{{ name }}</h2>
+{% if items %}<div class="row g-3">{% for r in items %}{% include "_card.html" %}{% endfor %}</div>
+{% else %}<p class="text-secondary">Nothing here yet. Generate some recipes first.</p>{% endif %}{% endfor %}{% endblock %}

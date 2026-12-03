@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ r.title }}{% endblock %}{% block content %}
+{% set n = r.data('nutrition') or {} %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+<div><h1>{{ r.title }}</h1><p class="lead-w text-secondary">{{ r.description }}</p></div>
+<form method="post" action="{{ url_for('favourites.toggle', rid=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn {{ 'btn-green' if fav else 'btn-outline-green' }}">{{ 'Saved · Remove' if fav else 'Save recipe' }}</button></form></div>
+<div class="meta mb-3"><span>Prep {{ r.preparation_time }} min</span><span>Cook {{ r.cooking_time }} min</span><span>Total {{ r.total_time }} min</span><span>{{ r.difficulty }}</span><span>Serves {{ r.servings }}</span>
+{% if r.source == 'fallback' %}<span class="badge-src">Template recipe, AI unavailable</span>{% else %}<span class="badge-src">AI-generated</span>{% endif %}</div>
+<div class="row g-4"><div class="col-lg-4"><div class="card-x"><h2 class="h5">Ingredients</h2><ul class="mb-0">
+{% for i in r.data('ingredients') %}<li><strong>{{ i.quantity }}</strong> {{ i.name }}</li>{% endfor %}</ul></div>
+<div class="card-x mt-3"><h2 class="h5">Nutrition per serving (estimate)</h2><ul class="mb-0">
+{% for k,v in n.items() %}<li>{{ k.replace('_g',' (g)').replace('_',' ')|capitalize }}: {{ v }}</li>{% endfor %}</ul></div></div>
+<div class="col-lg-8"><div class="card-x"><h2 class="h5">Method</h2><ol class="steps mb-0">
+{% for s in r.data('instructions') %}<li>{{ s }}</li>{% endfor %}</ol></div>
+<div class="card-x mt-3"><h2 class="h5">Missing something?</h2>
+{% for s in r.data('substitutions') or [] %}<p class="mb-1"><strong>{{ s.ingredient }}</strong>:
+{% for o in s.options %}{{ o.name }} ({{ o.effect }}){{ '; ' if not loop.last }}{% endfor %}</p>
+{% else %}<p class="text-secondary mb-0">No common substitutions found for these ingredients.</p>{% endfor %}</div></div></div>
+{% endblock %}

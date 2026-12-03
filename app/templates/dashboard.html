@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h2">Hi, {{ current_user.username }}. What's in your kitchen?</h1>
+<form id="gen-form" method="post" action="{{ url_for('recipes.generate') }}" class="card-x mt-3">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div id="ing-store"></div>
+<label class="form-label fw-bold" for="ing-input">Ingredients</label>
+<div class="input-group mb-2"><input id="ing-input" class="form-control" placeholder="Type an ingredient, press Enter" maxlength="40">
+<button type="button" id="add-btn" class="btn btn-outline-green">Add</button></div>
+<div id="chips" aria-live="polite"></div>
+<div class="mb-3"><span class="small text-secondary">Suggestions:</span>
+{% for s in suggested %}<span class="chip" role="button" tabindex="0" data-s="{{ s|lower }}">{{ s }}</span>{% endfor %}</div>
+<div class="row g-3">
+{% for name,label,opts in [('diet','Diet',diets),('cuisine','Cuisine',cuisines),('time','Cooking time',times),('difficulty','Difficulty',levels)] %}
+<div class="col-6 col-lg-3"><label class="form-label" for="{{ name }}">{{ label }}</label>
+<select class="form-select" id="{{ name }}" name="{{ name }}">{% for o in opts %}<option {{ 'selected' if loop.index == 2 and name=='time' }}>{{ o }}</option>{% endfor %}</select></div>{% endfor %}</div>
+<button id="gen-btn" class="btn btn-green btn-lg mt-4">Generate recipe</button></form>
+<h2 class="h4 mt-5">Recently generated</h2>
+{% if recent %}<div class="row g-3">{% for h in recent %}{% set r = h.recipe %}{% include "_card.html" %}{% endfor %}</div>
+{% else %}<p class="text-secondary">Your recipes will show up here after you generate one.</p>{% endif %}
+{% endblock %}

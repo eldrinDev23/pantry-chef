@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h2">{{ title }}</h1>
+{% if search %}<form class="my-3 d-flex gap-2" method="get"><input class="form-control" name="q" value="{{ q }}" placeholder="Search by title or ingredient" aria-label="Search history">
+<button class="btn btn-green">Search</button></form>{% endif %}
+{% if items %}<div class="row g-3">{% for r in items %}{% include "_card.html" %}
+{% if hist %}<form method="post" action="{{ url_for('history.delete', hid=hist[loop.index0].id) }}" class="d-none"></form>{% endif %}{% endfor %}</div>
+{% if hist %}<h2 class="h5 mt-4">Remove entries</h2><ul class="list-unstyled">{% for h in hist %}<li class="d-flex justify-content-between border-bottom py-2">
+<span>{{ h.recipe.title }} <small class="text-secondary">{{ h.generated_at.strftime('%d %b %Y') }}</small></span>
+<form method="post" action="{{ url_for('history.delete', hid=h.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-green">Delete</button></form></li>{% endfor %}</ul>{% endif %}
+{% else %}<p class="text-secondary mt-3">{{ empty }}</p>{% endif %}{% endblock %}

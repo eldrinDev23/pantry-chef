@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero row align-items-center g-5">
+<div class="col-lg-7 hero-in"><h1>Cook what's already in your kitchen.</h1>
+<p class="lead lead-w mt-3">List the ingredients you have, pick a diet, cuisine and time limit, and get a full recipe with quantities, steps, nutrition estimates and substitutions.</p>
+<div class="mt-4 d-flex gap-2 flex-wrap"><a class="btn btn-green btn-lg" href="{{ url_for('auth.register') }}">Create a free account</a>
+<a class="btn btn-outline-green btn-lg" href="{{ url_for('auth.login') }}">Log in</a></div></div>
+<div class="col-lg-5"><div class="pantry"><h2 class="h5">Tonight's pantry</h2>
+<p class="small opacity-75">Examples of what you can enter</p>
+{% for i in ['Tomato','Onion','Egg','Rice','Chicken','Potato'] %}<span class="chip">{{ i }}</span>{% endfor %}
+<p class="small mt-3 mb-0 opacity-75">Sign up to turn these into a recipe.</p></div></div></section>
+<section class="row g-3 my-4">
+{% for t,d in [('List ingredients','Type your own or tap suggestions. Quantities are optional.'),('Set preferences','Vegetarian to keto, Kerala to Italian, under 15 minutes to over an hour.'),('Get a recipe','Ingredients with amounts, step-by-step method, nutrition and swaps.'),('Keep what you like','Save favourites and search everything you have generated.')] %}
+<div class="col-md-6 col-lg-3"><div class="card-x h-100"><h3 class="h5">{{ t }}</h3><p class="mb-0 text-secondary">{{ d }}</p></div></div>{% endfor %}</section>
+{% endblock %}
